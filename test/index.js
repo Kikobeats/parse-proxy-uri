@@ -816,7 +816,9 @@ test('got integration', async t => {
     false
   )
 
-  await got('http://example.com', { agent: { http, https } })
+  for (const url of ['http://example.com', 'https://example.com']) {
+    await got(url, { agent: { http, https } })
+  }
 
-  t.is(count, 1)
+  t.is(count, 2)
 })
