@@ -2,7 +2,7 @@
 
 const ProxyChain = require('proxy-chain')
 const test = require('ava').default
-const got = require('got')
+const { default: got } = require('got')
 
 const parseProxy = require('..')
 
@@ -811,9 +811,12 @@ test('got integration', async t => {
 
   const { gotScraping } = await import('got-scraping')
 
-  await got('http://example.com', {
-    agent: await gotScraping.getAgents(proxyUrl.toString(), false)
-  })
+  const { http, https } = await gotScraping.getAgents(
+    proxyUrl.toString(),
+    false
+  )
+
+  await got('http://example.com', { agent: { http, https } })
 
   t.is(count, 1)
 })
